@@ -15,6 +15,9 @@ body {
   background: #ffffff;
   color: #1a1a2e;
   line-height: 1.6;
+  /* Voorkomt zijwaarts scrollen door inschuivende AOS-animaties (fade-left/right) */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
