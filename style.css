@@ -191,7 +191,7 @@ nav {
   font-size: 0.9rem;
   font-weight: 500;
   color: rgba(255,255,255,0.75);
-  transition: color 0.2s;
+  transition: color 0.25s, text-shadow 0.25s;
   position: relative;
 }
 
@@ -204,7 +204,7 @@ nav {
   height: 2px;
   background: var(--yellow);
   transform: scaleX(0);
-  transition: transform 0.2s;
+  transition: transform 0.2s, box-shadow 0.25s;
 }
 
 .nav-links a:hover,
@@ -215,6 +215,21 @@ nav {
 .nav-links a:hover::after,
 .nav-links a.active::after {
   transform: scaleX(1);
+}
+
+/* Oplichten bij hover/focus: zachte witte en rode gloed */
+.nav-links a:not(.btn):hover,
+.nav-links a:not(.btn):focus-visible {
+  color: var(--white);
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.55),
+    0 0 16px rgba(201, 64, 64, 0.75);
+}
+
+.nav-links a:not(.btn):hover::after,
+.nav-links a:not(.btn):focus-visible::after {
+  transform: scaleX(1);
+  box-shadow: 0 0 8px rgba(201, 64, 64, 0.9);
 }
 
 /* ===== HERO ===== */
