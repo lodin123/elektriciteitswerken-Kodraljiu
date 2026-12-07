@@ -350,7 +350,8 @@ h1 {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: var(--card-bg, var(--navy));
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-top: 3px solid var(--yellow);
   box-shadow: var(--shadow-lg);
   transition: transform 0.25s, box-shadow 0.25s;
   position: relative;
@@ -404,9 +405,11 @@ h1 {
   gap: 0.5rem;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--yellow);
+  color: var(--white);
   transition: gap 0.2s;
 }
+
+.service-card-link i { color: var(--yellow); }
 
 .service-card-link:hover { gap: 0.8rem; }
 
