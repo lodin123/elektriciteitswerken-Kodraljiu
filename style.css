@@ -438,8 +438,8 @@ h1 {
   background: var(--navy-light);
   border-radius: var(--radius);
   padding: 2rem;
-  min-width: calc(33.333% - 1rem);
-  flex-shrink: 0;
+  flex: 0 0 calc((100% - 3rem) / 3);
+  min-width: 0;
   border: 1px solid rgba(255,255,255,0.07);
 }
 
@@ -534,6 +534,8 @@ h1 {
 }
 
 .reviews-dots .dot {
+  border: none;
+  padding: 0;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -548,11 +550,11 @@ h1 {
 }
 
 @media (max-width: 900px) {
-  .review-card { min-width: calc(50% - 0.75rem); }
+  .review-card { flex-basis: calc((100% - 1.5rem) / 2); }
 }
 
 @media (max-width: 600px) {
-  .review-card { min-width: 100%; }
+  .review-card { flex-basis: 100%; }
 }
 
 /* ===== ABOUT ===== */

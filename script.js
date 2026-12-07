@@ -65,45 +65,68 @@ if (hero && heroText) {
   });
 }
 
-// Reviews slider
+// Reviews slider — schuift telkens één kaart op
 (function () {
   const track = document.getElementById('reviews-track');
   const dotsContainer = document.getElementById('reviews-dots');
+  const slider = track && track.closest('.reviews-slider');
   if (!track) return;
 
   const cards = track.querySelectorAll('.review-card');
   let current = 0;
-  let perView = window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
-  const total = Math.ceil(cards.length / perView);
+  let positions = 1;
+  let timer = null;
 
-  // Maak dots
-  for (let i = 0; i < total; i++) {
-    const dot = document.createElement('span');
-    dot.classList.add('dot');
-    if (i === 0) dot.classList.add('active');
-    dot.addEventListener('click', () => goTo(i));
-    dotsContainer.appendChild(dot);
+  function getPerView() {
+    return window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
+  }
+
+  // Eén puntje per mogelijke startpositie, zodat geen enkele kaart overgeslagen wordt
+  function buildDots() {
+    positions = Math.max(1, cards.length - getPerView() + 1);
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < positions; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.setAttribute('aria-label', 'Ga naar review ' + (i + 1));
+      dot.addEventListener('click', () => { goTo(i); restart(); });
+      dotsContainer.appendChild(dot);
+    }
   }
 
   function goTo(index) {
-    current = (index + total) % total;
-    const cardWidth = cards[0].offsetWidth + 24;
-    track.style.transform = `translateX(-${current * perView * cardWidth}px)`;
+    current = (index + positions) % positions;
+    track.style.transform = `translateX(-${cards[current].offsetLeft}px)`;
     dotsContainer.querySelectorAll('.dot').forEach((d, i) =>
       d.classList.toggle('active', i === current)
     );
   }
 
-  document.getElementById('reviews-prev').addEventListener('click', () => goTo(current - 1));
-  document.getElementById('reviews-next').addEventListener('click', () => goTo(current + 1));
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 5000);
+  }
 
-  // Auto-slide elke 4 seconden
-  setInterval(() => goTo(current + 1), 4000);
+  document.getElementById('reviews-prev').addEventListener('click', () => { goTo(current - 1); restart(); });
+  document.getElementById('reviews-next').addEventListener('click', () => { goTo(current + 1); restart(); });
 
+  // Pauzeer terwijl de bezoeker met de muis op de reviews staat
+  slider.addEventListener('mouseenter', () => clearInterval(timer));
+  slider.addEventListener('mouseleave', restart);
+
+  let resizeTimeout;
   window.addEventListener('resize', () => {
-    perView = window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
-    goTo(0);
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      buildDots();
+      goTo(Math.min(current, positions - 1));
+    }, 150);
   });
+
+  buildDots();
+  goTo(0);
+  restart();
 })();
 
 // Realisaties filter
