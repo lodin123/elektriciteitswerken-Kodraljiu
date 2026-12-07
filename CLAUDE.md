@@ -1,0 +1,78 @@
+# Kodraljiu Elektriciteit — website
+
+One-page website voor **Kodraljiu Elektriciteit**, elektriciens in West-Vlaanderen (België).
+Live op: https://kodraljiuelektriciteitswerken.site/
+Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
+
+## Taal en toon
+- Alle tekst op de site is in het **Nederlands (Vlaams)**, aanspreekvorm **"u"**.
+- Toon: professioneel, betrouwbaar, nuchter. Geen overdreven marketingtaal.
+- Antwoord de eigenaar (Lod) in het Nederlands.
+
+## Techniek
+- Puur **HTML + CSS + JavaScript**, geen framework, geen build-stap.
+- Bestanden:
+  - `index.html` — de volledige pagina (header, hero, diensten, over ons, realisaties, team, reviews, contact, footer)
+  - `style.css` — alle stijlen; kleuren als CSS-variabelen in `:root`
+  - `script.js` — particles.js, AOS-scrollanimaties, hero-parallax, reviewslider, realisatiefilter, hamburgermenu, actieve navlink, formulier
+  - `sitemap.xml`, `robots.txt`, `google4435719ee1bbff5e.html` (Google Search Console-verificatie: NIET verwijderen of hernoemen)
+- Externe bibliotheken via CDN: Google Fonts (Inter), Font Awesome 6.5, AOS 2.3.4, particles.js 2.0.
+- Lokaal bekijken: Live Server-extensie in VS Code ("Go Live", poort 5500).
+- Contactformulier gebruikt het `netlify`-attribuut. Dat werkt alleen als de site op Netlify gehost wordt. **Nog na te gaan** of berichten echt aankomen.
+
+## Huisstijl
+- Kleuren (zie `:root` in `style.css`):
+  - `--navy: #0a1628` (hoofdkleur, donkere achtergronden)
+  - `--navy-light: #112240`
+  - `--yellow: #c94040` — let op: de naam zegt "yellow" maar het is het **merkrood**
+  - `--yellow-dark: #a83232` (rood voor tekst op lichte achtergrond)
+  - `--gray: #64748b`, `--gray-light: #f1f5f9`
+- Lettertype: Inter (400–800).
+- Afronding: `--radius: 12px`.
+- Gebruik bestaande variabelen en stijlen; geen losse nieuwe kleuren of knopstijlen verzinnen.
+- Tekst op rode knoppen: **wit** (donkere tekst op #c94040 haalt het WCAG-contrast niet).
+
+## Contactgegevens (overal gelijk houden)
+- Telefoon: 0472 52 22 82 (`tel:+32472522282`)
+- E-mail: Kodraljiu@gmail.com
+- WhatsApp: https://wa.me/32472522282
+- Regio: West-Vlaanderen
+- Contactgegevens staan op meerdere plaatsen: hero, contactsectie, WhatsApp-knop, footer én de schema-markup (JSON-LD) in `<head>`. Pas ze altijd overal aan.
+
+## Harde regels
+1. **Geen verzonnen reviews, cijfers of claims.** Reviews alleen als het echte klantreviews zijn (bij voorkeur gelinkt aan het Google-bedrijfsprofiel). Cijfers zoals "75+ projecten", "100% tevreden" of "24/7 beschikbaar" alleen als de eigenaar bevestigt dat ze kloppen. Bij twijfel: vragen, niet verzinnen.
+2. **Geen AREI-keuringen aanbieden.** In België mag enkel een erkend controleorganisme een elektrische keuring uitvoeren en een attest afleveren. Wel toegestaan: installaties keuringsklaar maken, inbreuken herstellen na een afgekeurde keuring, conform maken volgens het AREI.
+3. **Geen placeholders of instructietekst zichtbaar voor bezoekers** (zoals "Vervang de placeholders...").
+4. **Afbeeldingen:** altijd optimaliseren voor web (doel < 300 KB per foto, juiste extensie, WebP of JPEG) en **EXIF/GPS-gegevens verwijderen** vóór ze op de site komen.
+5. Openingsuren en beschikbaarheid moeten overeenkomen tussen de zichtbare tekst en de schema-markup.
+6. Geen nieuwe zware bibliotheken toevoegen voor kleine effecten.
+
+## Werkwijze
+- Commit vóór grote wijzigingen, zodat er altijd een veilig punt is.
+- Test elke wijziging op **375px (telefoon), 768px (tablet) en 1440px (desktop)**.
+- Houd rekening met toegankelijkheid: contrast minstens 4,5:1, alt-teksten, labels bij formuliervelden, zichtbare focus.
+- Kleine, duidelijke wijzigingen; leg kort uit wat je veranderd hebt.
+
+## Openstaande verbeterpunten (review dec 2026)
+### Eerst oplossen (eigenaar moet info geven)
+- [ ] Reviews: echt of niet? Zo niet: vervangen door echte reviews of sectie verwijderen.
+- [ ] Realisaties: placeholders vervangen door echte werffoto's (of sectie verbergen) en de zichtbare instructietekst onder de galerij verwijderen.
+- [ ] Dienst "Keuringen" herformuleren (zie harde regel 2); ook de review en realisatie over "elektrische keuring" aanpassen.
+- [ ] Teamfoto's vervangen door professionele werkfoto's; `team2.jpg` bevat GPS-gegevens, `team1.jpg` is een selfie waar het gezicht amper op staat.
+- [ ] "24/7 beschikbaar" vs. openingsuren ma–vr 08:00–18:00 in schema: één waarheid kiezen.
+- [ ] Contactformulier testen op de live site.
+
+### Beter maken (kan meteen)
+- [ ] Reviewslider: op desktop één brede kaart met de volgende afgesneden; navigatiepuntjes slaan kaarten over.
+- [ ] Witte tekst op rode knoppen; placeholdertekst in formuliervelden donkerder (nu #94a3b8 = 2,6:1).
+- [ ] Afbeeldingen optimaliseren: `team1.jpg` is een PNG van 3,4 MB, `hero.jpg` is een WebP van 1,3 MB.
+- [ ] Naam controleren: "Liridon Kodralija" vs "Sabahudin Kodraljiu".
+- [ ] Dienstkaarten: verschillende kleurverlopen (blauw/olijf/bordeaux/groen) gelijktrekken met de huisstijl.
+- [ ] `og:image` naar volledige URL (https://kodraljiuelektriciteitswerken.site/...) en een favicon toevoegen.
+- [ ] Schema-markup: `sameAs` naar GitHub vervangen door Google-bedrijfsprofiel of sociale media.
+- [ ] Footer-nav: link "Realisaties" toevoegen. Hamburgerknop: `aria-expanded` bijwerken.
+
+### Afwerking
+- [ ] Particles.js en parallax lichter maken of uitschakelen bij `prefers-reduced-motion`.
+- [ ] Werkgebied concreter maken (gemeenten) voor lokale SEO.
+- [ ] `meta keywords` verwijderen (wordt niet meer gebruikt door Google).
