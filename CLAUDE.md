@@ -59,7 +59,7 @@ Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
 - [ ] Realisaties: placeholders vervangen door echte werffoto's (of sectie verbergen) en de zichtbare instructietekst onder de galerij verwijderen.
 - [ ] Dienst "Keuringen" herformuleren (zie harde regel 2); ook de review en realisatie over "elektrische keuring" aanpassen.
 - [ ] Teamfoto's vervangen door professionele werkfoto's; `team2.jpg` bevat GPS-gegevens, `team1.jpg` is een selfie waar het gezicht amper op staat.
-- [ ] "24/7 beschikbaar" vs. openingsuren ma–vr 08:00–18:00 in schema: één waarheid kiezen.
+- [x] Openingsuren: ma–vr 08:00–18:00 (bevestigd door eigenaar, dec 2026). "24/7" overal verwijderd; uren zichtbaar bij contact en in schema. Geen 24/7- of spoeddienst beloven.
 - [ ] Contactformulier testen op de live site.
 
 ### Beter maken (kan meteen)
