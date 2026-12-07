@@ -1023,11 +1023,22 @@ h1 {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 20px rgba(37,211,102,0.45);
-  transition: transform 0.2s, box-shadow 0.2s;
+  /* --mx/--my worden door script.js gezet (magnetisch effect) */
+  --mx: 0px;
+  --my: 0px;
+  --scale: 1;
+  transform: translate(var(--mx), var(--my)) scale(var(--scale));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
+}
+
+.whatsapp-float i {
+  /* Icoon beweegt iets verder mee dan de knop: geeft diepte */
+  transform: translate(calc(var(--mx) * 0.35), calc(var(--my) * 0.35));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .whatsapp-float:hover {
-  transform: scale(1.1);
+  --scale: 1.1;
   box-shadow: 0 6px 28px rgba(37,211,102,0.6);
 }
 

@@ -129,6 +129,44 @@ if (hero && heroText) {
   restart();
 })();
 
+// Magnetische WhatsApp-knop: trekt naar de cursor als die in de buurt komt
+(function () {
+  const btn = document.querySelector('.whatsapp-float');
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!btn || !canHover || reduceMotion) return;
+
+  const RADIUS = 140;   // vanaf hoeveel px de knop reageert
+  const STRENGTH = 0.4; // hoe sterk hij meetrekt
+  let frame = null;
+
+  function set(x, y) {
+    btn.style.setProperty('--mx', x.toFixed(1) + 'px');
+    btn.style.setProperty('--my', y.toFixed(1) + 'px');
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      // Middelpunt op de vaste plek (zonder de huidige verschuiving)
+      const cx = btn.offsetLeft + btn.offsetWidth / 2;
+      const cy = btn.offsetTop + btn.offsetHeight / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist < RADIUS) {
+        const pull = STRENGTH * (1 - (dist / RADIUS) ** 2); // vloeiend naar 0 aan de rand
+        set(dx * pull, dy * pull);
+      } else {
+        set(0, 0);
+      }
+    });
+  }, { passive: true });
+
+  document.documentElement.addEventListener('mouseleave', () => set(0, 0));
+})();
+
 // Realisaties filter
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
