@@ -15,7 +15,11 @@ body {
   background: #ffffff;
   color: #1a1a2e;
   line-height: 1.6;
-  /* Voorkomt zijwaarts scrollen door inschuivende AOS-animaties (fade-left/right) */
+}
+
+/* Inschuivende AOS-animaties (fade-left/right) mogen niet buiten de sectie
+   uitsteken: anders wordt de pagina op gsm breder dan het scherm. */
+section {
   overflow-x: hidden;
   overflow-x: clip;
 }
