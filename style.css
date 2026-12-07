@@ -71,14 +71,14 @@ img {
   padding: 0.45rem 1rem;
   font-size: 0.875rem;
   background: var(--yellow);
-  color: var(--navy);
+  color: var(--white);
 }
 
 .btn-lg {
   padding: 0.85rem 2rem;
   font-size: 1rem;
   background: var(--yellow);
-  color: var(--navy);
+  color: var(--white);
 }
 
 .btn-outline {
@@ -100,7 +100,7 @@ img {
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(245, 197, 24, 0.35);
+  box-shadow: 0 6px 20px rgba(201, 64, 64, 0.35);
 }
 
 .btn-outline:hover {
@@ -312,7 +312,7 @@ h1 {
   justify-content: center;
   background: var(--navy-light);
   gap: 0.5rem;
-  box-shadow: 0 0 60px rgba(245, 197, 24, 0.2);
+  box-shadow: 0 0 60px rgba(201, 64, 64, 0.2);
 }
 
 .badge-bolt {
@@ -455,7 +455,7 @@ h1 {
   height: 44px;
   border-radius: 50%;
   background: var(--yellow);
-  color: var(--navy);
+  color: var(--white);
   font-weight: 800;
   font-size: 0.85rem;
   display: flex;
@@ -525,7 +525,7 @@ h1 {
 .reviews-prev:hover,
 .reviews-next:hover {
   background: var(--yellow);
-  color: var(--navy);
+  color: var(--white);
 }
 
 .reviews-dots {
@@ -981,12 +981,12 @@ h1 {
 .form-group textarea:focus {
   outline: none;
   border-color: var(--yellow);
-  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.2);
+  box-shadow: 0 0 0 3px rgba(201, 64, 64, 0.2);
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #94a3b8;
+  color: var(--gray);
 }
 
 .form-success {
