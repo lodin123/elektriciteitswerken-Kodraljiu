@@ -66,10 +66,10 @@ Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
 - [x] Reviewslider: op desktop één brede kaart met de volgende afgesneden; navigatiepuntjes slaan kaarten over.
 - [x] Witte tekst op rode knoppen; placeholdertekst in formuliervelden donkerder (nu #94a3b8 = 2,6:1).
 - [x] Afbeeldingen optimaliseren (hero 194 KB, teamfoto's 480×480 ~30 KB, EXIF/GPS verwijderd).
-- [ ] Naam controleren: "Liridon Kodralija" vs "Sabahudin Kodraljiu".
+- [x] Naam gecontroleerd: "Liridon Kodralija" is correct gespeld (bevestigd door eigenaar, dec 2026). Niet "corrigeren" naar Kodraljiu.
 - [x] Dienstkaarten: verschillende kleurverlopen (blauw/olijf/bordeaux/groen) gelijktrekken met de huisstijl.
 - [x] `og:image` naar volledige URL (https://kodraljiuelektriciteitswerken.site/...) en een favicon toevoegen.
-- [ ] Schema-markup: GitHub-`sameAs` is verwijderd; nog toevoegen: URL van Google-bedrijfsprofiel / sociale media (eigenaar).
+- [ ] Schema-markup: GitHub-`sameAs` is verwijderd. Er is nog geen Google-bedrijfsprofiel (dec 2026); `sameAs` toevoegen zodra dat er is.
 - [x] Footer-nav: link "Realisaties" toevoegen. Hamburgerknop: `aria-expanded` bijwerken.
 
 ### Afwerking
