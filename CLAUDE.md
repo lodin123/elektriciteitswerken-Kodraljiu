@@ -63,14 +63,14 @@ Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
 - [ ] Contactformulier testen op de live site.
 
 ### Beter maken (kan meteen)
-- [ ] Reviewslider: op desktop één brede kaart met de volgende afgesneden; navigatiepuntjes slaan kaarten over.
-- [ ] Witte tekst op rode knoppen; placeholdertekst in formuliervelden donkerder (nu #94a3b8 = 2,6:1).
-- [ ] Afbeeldingen optimaliseren: `team1.jpg` is een PNG van 3,4 MB, `hero.jpg` is een WebP van 1,3 MB.
+- [x] Reviewslider: op desktop één brede kaart met de volgende afgesneden; navigatiepuntjes slaan kaarten over.
+- [x] Witte tekst op rode knoppen; placeholdertekst in formuliervelden donkerder (nu #94a3b8 = 2,6:1).
+- [x] Afbeeldingen optimaliseren (hero 194 KB, teamfoto's 480×480 ~30 KB, EXIF/GPS verwijderd).
 - [ ] Naam controleren: "Liridon Kodralija" vs "Sabahudin Kodraljiu".
-- [ ] Dienstkaarten: verschillende kleurverlopen (blauw/olijf/bordeaux/groen) gelijktrekken met de huisstijl.
-- [ ] `og:image` naar volledige URL (https://kodraljiuelektriciteitswerken.site/...) en een favicon toevoegen.
-- [ ] Schema-markup: `sameAs` naar GitHub vervangen door Google-bedrijfsprofiel of sociale media.
-- [ ] Footer-nav: link "Realisaties" toevoegen. Hamburgerknop: `aria-expanded` bijwerken.
+- [x] Dienstkaarten: verschillende kleurverlopen (blauw/olijf/bordeaux/groen) gelijktrekken met de huisstijl.
+- [x] `og:image` naar volledige URL (https://kodraljiuelektriciteitswerken.site/...) en een favicon toevoegen.
+- [ ] Schema-markup: GitHub-`sameAs` is verwijderd; nog toevoegen: URL van Google-bedrijfsprofiel / sociale media (eigenaar).
+- [x] Footer-nav: link "Realisaties" toevoegen. Hamburgerknop: `aria-expanded` bijwerken.
 
 ### Afwerking
 - [ ] Particles.js en parallax lichter maken of uitschakelen bij `prefers-reduced-motion`.
