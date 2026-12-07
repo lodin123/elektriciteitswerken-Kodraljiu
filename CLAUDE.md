@@ -27,10 +27,13 @@ Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
   - `--yellow: #c94040` — let op: de naam zegt "yellow" maar het is het **merkrood**
   - `--yellow-dark: #a83232` (rood voor tekst op lichte achtergrond)
   - `--gray: #64748b`, `--gray-light: #f1f5f9`
+  - Helder rood/koraal **op donkere achtergrond** (hero): `#ff4d4d` → `#ff7a63`, iconen `#ff5a4f` (contrast 5,5–7:1 op navy; #c94040 haalt daar maar 3,7:1)
 - Lettertype: Inter (400–800).
-- Afronding: `--radius: 12px`.
+- Afronding: `--radius: 12px` voor kaarten; **knoppen zijn pilvormig** (`border-radius: 999px`).
+- Knoppen: wit met navy tekst op donkere achtergrond; navy met witte tekst in het contactformulier. Geen felrode knoppen (eigenaar vond die afschrikken).
+- Gsm (≤768px): vaste afgeronde balk onderaan met Bellen / WhatsApp (#0e7c3f) / Offerte; de zwevende WhatsApp-knop is daar verborgen.
+- Hero: woorden verschijnen één voor één; eenmalige glans bij openen (titel woord na woord, daarna knop/nummer/vinkjes samen); "West-Vlaanderen." glanst om de 7 s. Alles uit bij `prefers-reduced-motion`. Foto beweegt niet mee met de cursor, tekst slechts heel licht.
 - Gebruik bestaande variabelen en stijlen; geen losse nieuwe kleuren of knopstijlen verzinnen.
-- Tekst op rode knoppen: **wit** (donkere tekst op #c94040 haalt het WCAG-contrast niet).
 
 ## Contactgegevens (overal gelijk houden)
 - Telefoon: 0472 52 22 82 (`tel:+32472522282`)
@@ -59,7 +62,7 @@ Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
 - [ ] Realisaties: placeholders vervangen door echte werffoto's (of sectie verbergen) en de zichtbare instructietekst onder de galerij verwijderen.
 - [ ] Dienst "Keuringen" herformuleren (zie harde regel 2); ook de review en realisatie over "elektrische keuring" aanpassen.
 - [ ] Teamfoto's vervangen door professionele werkfoto's; `team2.jpg` bevat GPS-gegevens, `team1.jpg` is een selfie waar het gezicht amper op staat.
-- [x] Openingsuren: ma–vr 08:00–18:00 (bevestigd door eigenaar, dec 2026). "24/7" overal verwijderd; uren zichtbaar bij contact en in schema. Geen 24/7- of spoeddienst beloven.
+- [x] Openingsuren: ma–zo (elke dag) 08:00–18:00 (bevestigd door eigenaar, dec 2026). "24/7" overal verwijderd; uren zichtbaar bij contact en in schema. Geen 24/7- of spoeddienst beloven.
 - [ ] Contactformulier testen op de live site.
 
 ### Beter maken (kan meteen)

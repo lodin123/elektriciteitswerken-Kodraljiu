@@ -22,14 +22,9 @@ particlesJS('particles-js', {
     },
   },
   interactivity: {
-    detect_on: 'canvas',
     events: {
-      onhover: { enable: true, mode: 'grab' },
-      onclick: { enable: true, mode: 'push' },
-    },
-    modes: {
-      grab: { distance: 160, line_linked: { opacity: 0.6 } },
-      push: { particles_nb: 3 },
+      onhover: { enable: false },
+      onclick: { enable: false },
     },
   },
   retina_detect: true,
@@ -43,27 +38,25 @@ AOS.init({
   offset: 80,
 });
 
-// 3D parallax effect on hero
-const hero = document.querySelector('.hero');
-const heroText = document.querySelector('.hero-text');
+// Tekst bovenaan beweegt heel licht mee met de cursor (foto blijft stil)
+(function () {
+  const hero = document.querySelector('.hero');
+  const heroText = document.querySelector('.hero-text');
+  if (!hero || !heroText) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-if (hero && heroText) {
   hero.addEventListener('mousemove', (e) => {
     const rect = hero.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-    hero.style.setProperty('--px', x);
-    hero.style.setProperty('--py', y);
-    heroText.style.transform = `translate(${x * 18}px, ${y * 12}px)`;
+    heroText.style.transform = `translate(${(x * 4).toFixed(1)}px, ${(y * 3).toFixed(1)}px)`;
   });
 
   hero.addEventListener('mouseleave', () => {
-    heroText.style.transform = 'translate(0, 0)';
-    hero.style.setProperty('--px', 0);
-    hero.style.setProperty('--py', 0);
+    heroText.style.transform = '';
   });
-}
+})();
 
 // Reviews slider — schuift telkens één kaart op
 (function () {
@@ -191,6 +184,7 @@ function setMenu(open) {
   navLinks.classList.toggle('open', open);
   hamburger.setAttribute('aria-expanded', open);
   hamburger.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+  document.getElementById('header').classList.toggle('menu-open', open);
 }
 
 hamburger.addEventListener('click', () => {
@@ -202,6 +196,13 @@ navLinks.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => setMenu(false));
 });
 
+// Sluit menu bij klik of tik ergens anders op de pagina
+document.addEventListener('click', (e) => {
+  if (!navLinks.classList.contains('open')) return;
+  if (navLinks.contains(e.target) || hamburger.contains(e.target)) return;
+  setMenu(false);
+});
+
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && navLinks.classList.contains('open')) {
     setMenu(false);
@@ -211,9 +212,11 @@ document.addEventListener('keydown', (e) => {
 
 // Sticky header shadow on scroll
 const header = document.getElementById('header');
-window.addEventListener('scroll', () => {
+function updateHeader() {
   header.classList.toggle('scrolled', window.scrollY > 10);
-});
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader(); // ook juist bij herladen halverwege de pagina
 
 // Highlight active nav link based on visible section
 const sections = document.querySelectorAll('section[id]');

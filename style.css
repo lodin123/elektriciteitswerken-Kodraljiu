@@ -67,7 +67,7 @@ img {
   gap: 0.4rem;
   font-family: 'Inter', sans-serif;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: 999px; /* pilvorm, zelfde als de actiebalk */
   cursor: pointer;
   transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
   border: 2px solid transparent;
@@ -77,15 +77,15 @@ img {
 .btn-sm {
   padding: 0.45rem 1rem;
   font-size: 0.875rem;
-  background: var(--yellow);
-  color: var(--white);
+  background: var(--white);
+  color: var(--navy);
 }
 
 .btn-lg {
   padding: 0.85rem 2rem;
   font-size: 1rem;
-  background: var(--yellow);
-  color: var(--white);
+  background: var(--white);
+  color: var(--navy);
 }
 
 .btn-outline {
@@ -107,7 +107,18 @@ img {
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(201, 64, 64, 0.35);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Knop op lichte achtergrond (formulier): donkerblauw */
+.contact-form-wrap .btn {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.contact-form-wrap .btn:hover {
+  background: var(--navy-light);
+  box-shadow: 0 6px 20px rgba(10, 22, 40, 0.3);
 }
 
 .btn-outline:hover {
@@ -147,12 +158,19 @@ img {
   left: 0;
   right: 0;
   z-index: 100;
-  background: var(--navy);
-  transition: box-shadow 0.3s;
+  /* Bovenaan doorzichtig: de herofoto loopt door achter logo en menu */
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s, box-shadow 0.4s, border-color 0.4s;
 }
 
-#header.scrolled {
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+#header.scrolled,
+#header.menu-open {
+  background: rgba(10, 22, 40, 0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
 .header-inner {
@@ -221,26 +239,45 @@ nav {
   transform: scaleX(1);
 }
 
+/* Knop in het menu ('Offerte aanvragen') niet als gewone link stylen */
+.nav-links a.btn,
+.nav-links a.btn:hover {
+  color: var(--navy);
+}
+
+.nav-links a.btn::after {
+  display: none;
+}
+
 /* Oplichten bij hover/focus: zachte witte en rode gloed */
 .nav-links a:not(.btn):hover,
 .nav-links a:not(.btn):focus-visible {
   color: var(--white);
   text-shadow:
-    0 0 6px rgba(255, 255, 255, 0.55),
-    0 0 16px rgba(201, 64, 64, 0.75);
+    0 0 8px rgba(255, 255, 255, 0.25),
+    0 0 18px rgba(255, 90, 79, 0.3);
 }
 
 .nav-links a:not(.btn):hover::after,
 .nav-links a:not(.btn):focus-visible::after {
   transform: scaleX(1);
-  box-shadow: 0 0 8px rgba(201, 64, 64, 0.9);
+  box-shadow: 0 0 6px rgba(255, 90, 79, 0.45);
 }
 
 /* ===== HERO ===== */
 .hero {
   position: relative;
-  padding: 140px 0 80px;
+  padding: 140px 0 100px;
   overflow: hidden;
+  /* Vult bijna het eerste scherm; svh houdt rekening met de adresbalk op gsm */
+  min-height: 88vh;
+  min-height: 88svh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  width: 100%;
 }
 
 #particles-js {
@@ -252,19 +289,23 @@ nav {
 .hero::before {
   content: '';
   position: absolute;
-  inset: -30px;
+  inset: 0;
   background: url('hero.jpg') center / cover no-repeat;
   filter: saturate(0.2);
   z-index: 0;
-  transform: translate(calc(var(--px, 0) * -25px), calc(var(--py, 0) * -18px));
-  transition: transform 0.1s ease-out;
 }
 
 .hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(10, 22, 40, 0.78);
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 22, 40, 0.92) 0%,
+    rgba(10, 22, 40, 0.74) 30%,
+    rgba(10, 22, 40, 0.74) 70%,
+    rgba(10, 22, 40, 0.88) 100%
+  );
   z-index: 2;
 }
 
@@ -280,8 +321,7 @@ nav {
 .hero-text {
   flex: 1;
   max-width: 560px;
-  transition: transform 0.08s ease-out;
-  will-change: transform;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-eyebrow {
@@ -314,8 +354,132 @@ h1 {
 
 .hero-cta {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: 1.75rem;
   flex-wrap: wrap;
+}
+
+/* Minimale hero: grote titel, één knop + telefoonnummer, rij vinkjes */
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 2.25rem;
+}
+
+/* Titel: woorden verschijnen één voor één uit een lichte waas */
+.hero-title .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(8px);
+  animation: hero-word-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* Witte woorden: verschijnen, en krijgen daarna één keer een koraalrode glans */
+.hero-title .w:not(.hero-accent) {
+  background: linear-gradient(100deg, #ffffff 0%, #ffffff 40%, #ff7a63 50%, #ffffff 60%, #ffffff 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    hero-word-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) forwards,
+    hero-shine-once var(--sdur) ease-in-out var(--sd) forwards;
+}
+
+/* Glans loopt woord na woord: elk begint als de vorige voorbij is */
+.hero-title .w:nth-child(1) { --d: 0.15s; --sd: 1.3s;  --sdur: 0.6s; }
+.hero-title .w:nth-child(2) { --d: 0.27s; --sd: 1.6s;  --sdur: 1s; }
+.hero-title .w:nth-child(3) { --d: 0.39s; --sd: 2.3s;  --sdur: 0.5s; }
+
+/* Eenmalige glans bij het openen over knop, nummer en vinkjes */
+.shine-once {
+  --sb: #ffffff;
+  --sh: #ff7a63;
+  background: linear-gradient(100deg, var(--sb) 0%, var(--sb) 40%, var(--sh) 50%, var(--sb) 60%, var(--sb) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-shine-once var(--sdur, 0.9s) ease-in-out var(--sd, 2s) forwards;
+}
+
+.btn .shine-once { --sb: var(--navy); --sh: var(--yellow); }
+.hero-checks .shine-once { --sb: rgba(255,255,255,0.8); }
+
+@keyframes hero-shine-once {
+  from { background-position: 100% 0; }
+  to   { background-position: 0% 0; }
+}
+
+/* Helderder, warmer rood met overloop naar koraal en één zachte glans */
+.hero-title .hero-accent {
+  background: linear-gradient(100deg, #ff4d4d 0%, #ff7a63 45%, #ffffff 50%, #ff7a63 55%, #ff4d4d 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    hero-word-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s forwards,
+    hero-shine 7s ease-in-out 2.3s infinite;
+}
+
+@keyframes hero-word-in {
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Glans: 1,6 s over de tekst, daarna ~5 s rust, dan opnieuw */
+@keyframes hero-shine {
+  0%        { background-position: 100% 0; }
+  23%, 100% { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .w,
+  .hero-title .w:not(.hero-accent),
+  .hero-title .hero-accent,
+  .shine-once {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.hero-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--white);
+  transition: opacity 0.2s;
+}
+
+.hero-phone i {
+  color: #ff5a4f; /* zelfde helder rood als de titel */
+}
+
+.hero-phone:hover {
+  opacity: 0.8;
+}
+
+.hero-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.hero-checks i {
+  color: #ff5a4f;
+  margin-right: 0.35rem;
 }
 
 /* Hero badge */
@@ -1061,6 +1225,60 @@ h1 {
   box-shadow: 0 6px 28px rgba(37,211,102,0.6);
 }
 
+/* ===== VASTE ACTIEBALK (gsm/tablet) ===== */
+.mobile-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    /* Zwevende, afgeronde balk (iOS-stijl) */
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    z-index: 998;
+    padding: 0.5rem;
+    border-radius: 999px;
+    background: rgba(10, 22, 40, 0.92);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  }
+
+  .mobile-bar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 48px;
+    border-radius: 999px; /* pilvorm */
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--white);
+    background: rgba(255,255,255,0.1);
+  }
+
+  .mobile-bar-btn i { font-size: 1.05rem; }
+
+  .mobile-bar-whatsapp { background: #0e7c3f; }
+  /* Offerte rustig: neutrale achtergrond, alleen het icoon in merkrood */
+  .mobile-bar-offerte i { color: var(--yellow); }
+
+  .mobile-bar-btn { transition: transform 0.15s; }
+  .mobile-bar-btn:active { transform: scale(0.95); }
+
+  /* Ronde WhatsApp-knop overbodig naast de balk */
+  .whatsapp-float { display: none; }
+
+  /* Ruimte zodat de footer niet achter de balk verdwijnt */
+  body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+}
+
 /* ===== FOOTER ===== */
 .footer {
   background: #060e1a;
@@ -1148,7 +1366,7 @@ h1 {
   }
 
   .nav-links {
-    display: none;
+    display: flex;
     position: absolute;
     top: 68px;
     left: 0;
@@ -1161,18 +1379,51 @@ h1 {
     box-shadow: 0 8px 24px rgba(0,0,0,0.3);
   }
 
+  /* Dicht: van onder weggeknipt en onbereikbaar voor toetsenbord/schermlezer */
+  .nav-links {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path 0.6s cubic-bezier(0.45, 0, 0.2, 1), visibility 0s linear 0.6s;
+  }
+
+  /* Open: schuift van boven naar beneden open (negatieve marge laat de schaduw zien) */
   .nav-links.open {
-    display: flex;
+    clip-path: inset(0 0 -40px 0);
+    visibility: visible;
+    transition: clip-path 0.6s cubic-bezier(0.45, 0, 0.2, 1), visibility 0s;
   }
 
   .nav-links li {
     border-bottom: 1px solid rgba(255,255,255,0.07);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
   }
+
+  /* Links verschijnen kort na elkaar */
+  .nav-links.open li { opacity: 1; transform: none; }
+  .nav-links.open li:nth-child(1) { transition-delay: 0.10s; }
+  .nav-links.open li:nth-child(2) { transition-delay: 0.17s; }
+  .nav-links.open li:nth-child(3) { transition-delay: 0.24s; }
+  .nav-links.open li:nth-child(4) { transition-delay: 0.31s; }
+  .nav-links.open li:nth-child(5) { transition-delay: 0.38s; }
+  .nav-links.open li:nth-child(6) { transition-delay: 0.45s; }
 
   .nav-links a {
     display: block;
     padding: 0.9rem 0;
     font-size: 1rem;
+  }
+
+  .nav-links a.btn {
+    display: flex;
+    justify-content: center;
+    padding: 0.8rem 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .nav-links .nav-cta-mobile {
+    border-bottom: none;
   }
 
   .hero-inner {
@@ -1181,6 +1432,10 @@ h1 {
   }
 
   .hero-cta {
+    justify-content: center;
+  }
+
+  .hero-checks {
     justify-content: center;
   }
 
@@ -1224,11 +1479,34 @@ h1 {
     align-items: stretch;
   }
 
-  .hero-cta .btn {
+  .hero-cta .btn,
+  .hero-phone {
     justify-content: center;
+  }
+
+  .hero-cta {
+    gap: 1.25rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 9.2vw, 2.15rem); /* past ook op heel smalle gsm's */
+  }
+
+  .hero-checks {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .contact-form-wrap {
     padding: 1.5rem;
+  }
+}
+
+/* Minder beweging gevraagd: menu meteen tonen zonder animatie */
+@media (prefers-reduced-motion: reduce) {
+  .nav-links,
+  .nav-links li {
+    transition: none !important;
   }
 }
