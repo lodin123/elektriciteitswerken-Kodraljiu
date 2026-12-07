@@ -137,7 +137,7 @@ if (hero && heroText) {
   if (!btn || !canHover || reduceMotion) return;
 
   const RADIUS = 140;   // vanaf hoeveel px de knop reageert
-  const STRENGTH = 0.4; // hoe sterk hij meetrekt
+  const STRENGTH = 0.22; // hoe sterk hij meetrekt
   let frame = null;
 
   function set(x, y) {
