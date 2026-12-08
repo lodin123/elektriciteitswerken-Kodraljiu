@@ -397,22 +397,6 @@ h1 {
 .hero-title .w:nth-child(2) { --d: 0.27s; --sd: 1.6s;  --sdur: 1s; }
 .hero-title .w:nth-child(3) { --d: 0.39s; --sd: 2.3s;  --sdur: 0.5s; }
 
-/* Eenmalige glans bij het openen over knop, nummer en vinkjes */
-.shine-once {
-  --sb: #ffffff;
-  --sh: #ff7a63;
-  background: linear-gradient(100deg, var(--sb) 0%, var(--sb) 40%, var(--sh) 50%, var(--sb) 60%, var(--sb) 100%);
-  background-size: 250% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: hero-shine-once var(--sdur, 0.9s) ease-in-out var(--sd, 2s) forwards;
-}
-
-.btn .shine-once { --sb: var(--navy); --sh: var(--yellow); }
-.hero-checks .shine-once { --sb: rgba(255,255,255,0.8); }
-
 @keyframes hero-shine-once {
   from { background-position: 100% 0; }
   to   { background-position: 0% 0; }
@@ -444,8 +428,7 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .hero-title .w,
   .hero-title .w:not(.hero-accent),
-  .hero-title .hero-accent,
-  .shine-once {
+  .hero-title .hero-accent {
     animation: none;
     opacity: 1;
     transform: none;
@@ -1404,27 +1387,36 @@ h1 {
 }
 
 /* ===== HAMBURGER ===== */
+/* Drie lijntjes van lang naar kort, middelste koraal; wordt een kruisje */
 .hamburger {
   display: none;
   flex-direction: column;
-  gap: 5px;
+  align-items: flex-end;
+  gap: 6px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px;
+  padding: 10px 4px 10px 10px; /* groter tikvlak */
 }
 
 .hamburger span {
   display: block;
-  width: 24px;
   height: 2px;
   background: var(--white);
   border-radius: 2px;
-  transition: all 0.3s;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), width 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s;
+}
+
+.hamburger span:nth-child(1) { width: 26px; }
+.hamburger span:nth-child(2) { width: 19px; background: #ff7a63; }
+.hamburger span:nth-child(3) { width: 12px; }
+
+@media (hover: hover) {
+  .hamburger:hover span { width: 26px; }
 }
 
 .hamburger.open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(8px) rotate(45deg);
 }
 
 .hamburger.open span:nth-child(2) {
@@ -1432,7 +1424,8 @@ h1 {
 }
 
 .hamburger.open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  width: 26px;
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 .nav-cta-mobile {

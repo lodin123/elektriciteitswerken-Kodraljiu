@@ -32,7 +32,7 @@ Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
 - Afronding: `--radius: 12px` voor kaarten; **knoppen zijn pilvormig** (`border-radius: 999px`).
 - Knoppen: wit met navy tekst op donkere achtergrond; navy met witte tekst in het contactformulier. Geen felrode knoppen (eigenaar vond die afschrikken).
 - Gsm (≤768px): vaste afgeronde balk onderaan met Bellen / WhatsApp (koraalrood rgba(255,110,95,.65), witte tekst 5,4:1; iconen van alle drie koraal #ff8a75) / Offerte; de zwevende WhatsApp-knop is daar verborgen.
-- Hero: woorden verschijnen één voor één; eenmalige glans bij openen (titel woord na woord, daarna knop/nummer/vinkjes samen); "West-Vlaanderen." glanst om de 7 s. Alles uit bij `prefers-reduced-motion`. Foto beweegt niet mee met de cursor, tekst slechts heel licht.
+- Hero: woorden verschijnen één voor één; eenmalige glans bij openen enkel over de titel (woord na woord); "West-Vlaanderen." glanst om de 7 s. Alles uit bij `prefers-reduced-motion`. Foto beweegt niet mee met de cursor, tekst slechts heel licht.
 - Gebruik bestaande variabelen en stijlen; geen losse nieuwe kleuren of knopstijlen verzinnen.
 
 ## Contactgegevens (overal gelijk houden)
