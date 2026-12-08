@@ -58,6 +58,49 @@ AOS.init({
   });
 })();
 
+// Dienstenkaarten: onderliggende kaart wordt iets kleiner en donkerder
+// zodra de volgende eroverheen schuift
+(function () {
+  const cards = Array.from(document.querySelectorAll('.services-grid .service-card'));
+  if (cards.length < 2) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let frame = null;
+
+  const grid = cards[0].parentElement;
+  const head = document.querySelector('.services-head');
+  const siteHeader = document.getElementById('header');
+
+  // Kaarten plakken net onder de header + de titel "Onze Diensten"
+  function measure() {
+    const h = siteHeader ? siteHeader.offsetHeight : 68;
+    grid.parentElement.style.setProperty('--header-h', h + 'px');
+    const top = h + (head ? head.offsetHeight : 0) + 12;
+    grid.style.setProperty('--stack-top', top + 'px');
+  }
+
+  function update() {
+    frame = null;
+    if (reduceMotion) return; // wel stapelen, maar niet kleiner/donkerder maken
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      const a = card.getBoundingClientRect();
+      const b = next.getBoundingClientRect();
+      // 0 = volgende kaart nog ver weg, 1 = volgende kaart ligt er helemaal over
+      const p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / a.height));
+      card.style.setProperty('--s', (1 - 0.05 * p).toFixed(3));
+      card.style.setProperty('--b', (1 - 0.35 * p).toFixed(3));
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
+  window.addEventListener('resize', () => { measure(); update(); });
+  measure();
+  update();
+})();
+
 // Reviews slider — schuift telkens één kaart op
 (function () {
   const track = document.getElementById('reviews-track');

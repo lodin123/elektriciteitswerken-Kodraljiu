@@ -666,6 +666,64 @@ h1 {
   .services-grid { grid-template-columns: 1fr; }
 }
 
+/* Titel "Onze Diensten" blijft in beeld terwijl de kaarten stapelen */
+.services-head {
+  position: sticky;
+  top: var(--header-h, 68px);
+  z-index: 5;
+  background: var(--gray-light);
+  padding: 1.25rem 0 1rem;
+  margin: -1.25rem 0 0.5rem;
+}
+
+.services-head .section-title { margin-bottom: 0; }
+
+/* Kaarten schuiven bij het scrollen over elkaar, als een stapel:
+   elke kaart blijft bovenaan plakken en de volgende legt zich erover */
+.services-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-bottom: 3rem; /* stapel blijft even liggen voor hij wegscrolt */
+}
+
+.service-card {
+  position: sticky;
+  top: calc(var(--stack-top, 190px) + var(--i, 0) * 18px);
+  flex-direction: row;
+  align-items: flex-start;
+  min-height: 240px;
+  transform-origin: center top;
+  transform: scale(var(--s, 1));
+  filter: brightness(var(--b, 1));
+  box-shadow: 0 -6px 30px rgba(10, 22, 40, 0.25);
+  transition: box-shadow 0.25s;
+}
+
+.service-card:nth-child(1) { --i: 0; }
+.service-card:nth-child(2) { --i: 1; }
+.service-card:nth-child(3) { --i: 2; }
+.service-card:nth-child(4) { --i: 3; }
+
+.service-card:hover { transform: scale(var(--s, 1)); }
+
+.service-card .service-card-icon { padding: 2.5rem 0.5rem 2.5rem 2.5rem; }
+.service-card .service-card-body { padding: 2.5rem 2.5rem 2.25rem 1.75rem; }
+
+@media (max-width: 640px) {
+  .service-card {
+    top: calc(var(--stack-top, 160px) + var(--i, 0) * 12px);
+    flex-direction: column;
+    min-height: 0;
+  }
+  .service-card .service-card-icon { padding: 2rem 1.75rem 0.75rem; font-size: 2.5rem; }
+  .service-card .service-card-body { padding: 0.25rem 1.75rem 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card { transform: none; filter: none; }
+}
+
 /* ===== REVIEWS ===== */
 .reviews {
   padding: 90px 0;
