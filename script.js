@@ -58,47 +58,55 @@ AOS.init({
   });
 })();
 
-// Dienstenkaarten: onderliggende kaart wordt iets kleiner en donkerder
-// zodra de volgende eroverheen schuift
+// Kaartenstapel (Diensten en Realisaties): kaarten plakken onder de titel,
+// de volgende schuift erover en de onderliggende wordt iets kleiner/donkerder
+const stacks = [];
 (function () {
-  const cards = Array.from(document.querySelectorAll('.services-grid .service-card'));
-  if (cards.length < 2) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const siteHeader = document.getElementById('header');
   let frame = null;
 
-  const grid = cards[0].parentElement;
-  const head = document.querySelector('.services-head');
-  const siteHeader = document.getElementById('header');
-
-  // Kaarten plakken net onder de header + de titel "Onze Diensten"
-  function measure() {
-    const h = siteHeader ? siteHeader.offsetHeight : 68;
-    grid.parentElement.style.setProperty('--header-h', h + 'px');
-    const top = h + (head ? head.offsetHeight : 0) + 12;
-    grid.style.setProperty('--stack-top', top + 'px');
+  function makeStack(gridSel, itemSel, headSel, step) {
+    const grid = document.querySelector(gridSel);
+    const head = document.querySelector(headSel);
+    if (!grid) return;
+    const stack = {
+      visible: () => Array.from(grid.querySelectorAll(itemSel)).filter(c => c.offsetParent !== null),
+      measure() {
+        const h = siteHeader ? siteHeader.offsetHeight : 68;
+        grid.parentElement.style.setProperty('--header-h', h + 'px');
+        grid.style.setProperty('--stack-top', (h + (head ? head.offsetHeight : 0) + 12) + 'px');
+        stack.visible().forEach((c, i) => c.style.setProperty('--i', i));
+      },
+      update() {
+        if (reduceMotion) return; // wel stapelen, maar niet kleiner/donkerder maken
+        const cards = stack.visible();
+        cards.forEach((card, i) => {
+          const next = cards[i + 1];
+          let p = 0;
+          if (next) {
+            const a = card.getBoundingClientRect();
+            const b = next.getBoundingClientRect();
+            // 0 = volgende kaart nog ver weg, 1 = volgende kaart ligt er helemaal over
+            p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / a.height));
+          }
+          card.style.setProperty('--s', (1 - 0.05 * p).toFixed(3));
+          card.style.setProperty('--b', (1 - 0.35 * p).toFixed(3));
+        });
+      },
+    };
+    stacks.push(stack);
   }
 
-  function update() {
-    frame = null;
-    if (reduceMotion) return; // wel stapelen, maar niet kleiner/donkerder maken
-    cards.forEach((card, i) => {
-      const next = cards[i + 1];
-      if (!next) return;
-      const a = card.getBoundingClientRect();
-      const b = next.getBoundingClientRect();
-      // 0 = volgende kaart nog ver weg, 1 = volgende kaart ligt er helemaal over
-      const p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / a.height));
-      card.style.setProperty('--s', (1 - 0.05 * p).toFixed(3));
-      card.style.setProperty('--b', (1 - 0.35 * p).toFixed(3));
-    });
-  }
+  makeStack('.services-grid', '.service-card', '.services-head');
+  makeStack('#masonry-grid', '.masonry-item', '.realisaties-head');
 
+  const updateAll = () => { frame = null; stacks.forEach(s => s.update()); };
   window.addEventListener('scroll', () => {
-    if (!frame) frame = requestAnimationFrame(update);
+    if (!frame) frame = requestAnimationFrame(updateAll);
   }, { passive: true });
-  window.addEventListener('resize', () => { measure(); update(); });
-  measure();
-  update();
+  window.addEventListener('resize', () => { stacks.forEach(s => { s.measure(); s.update(); }); });
+  stacks.forEach(s => { s.measure(); s.update(); });
 })();
 
 // Reviews slider — schuift telkens één kaart op
@@ -211,10 +219,9 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     const filter = btn.dataset.filter;
     document.querySelectorAll('.masonry-item').forEach(item => {
       const match = filter === 'all' || item.dataset.category === filter;
-      item.style.opacity = match ? '1' : '0.2';
-      item.style.transform = match ? 'scale(1)' : 'scale(0.95)';
-      item.style.pointerEvents = match ? 'auto' : 'none';
+      item.hidden = !match; // niet-passende kaarten uit de stapel halen
     });
+    stacks.forEach(s => { s.measure(); s.update(); });
   });
 });
 
