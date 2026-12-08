@@ -16,7 +16,7 @@ Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
   - `style.css` — alle stijlen; kleuren als CSS-variabelen in `:root`
   - `script.js` — particles.js, AOS-scrollanimaties, hero-parallax, reviewslider, realisatiefilter, hamburgermenu, actieve navlink, formulier
   - `sitemap.xml`, `robots.txt`, `google4435719ee1bbff5e.html` (Google Search Console-verificatie: NIET verwijderen of hernoemen)
-- Externe bibliotheken via CDN: Google Fonts (Inter), Font Awesome 6.5, AOS 2.3.4, particles.js 2.0.
+- Externe bibliotheken via CDN: Google Fonts (Archivo), Font Awesome 6.5, AOS 2.3.4, particles.js 2.0.
 - Lokaal bekijken: Live Server-extensie in VS Code ("Go Live", poort 5500).
 - Contactformulier gebruikt het `netlify`-attribuut. Dat werkt alleen als de site op Netlify gehost wordt. **Nog na te gaan** of berichten echt aankomen.
 
@@ -28,7 +28,7 @@ Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
   - `--yellow-dark: #a83232` (rood voor tekst op lichte achtergrond)
   - `--gray: #64748b`, `--gray-light: #f1f5f9`
   - Helder rood/koraal **op donkere achtergrond** (hero): `#ff4d4d` → `#ff7a63`, iconen `#ff5a4f` (contrast 5,5–7:1 op navy; #c94040 haalt daar maar 3,7:1)
-- Lettertype: Inter (400–800).
+- Lettertype: **Archivo Expanded** (Google Fonts, `font-stretch: 125%`, 400–800) overal (gekozen door eigenaar, dec 2026). Breed lettertype: test altijd op 320px of tekst niet buiten beeld valt.
 - Afronding: `--radius: 12px` voor kaarten; **knoppen zijn pilvormig** (`border-radius: 999px`).
 - Knoppen: wit met navy tekst op donkere achtergrond; navy met witte tekst in het contactformulier. Geen felrode knoppen (eigenaar vond die afschrikken).
 - Gsm (≤768px): vaste afgeronde balk onderaan met Bellen / WhatsApp (#0e7c3f) / Offerte; de zwevende WhatsApp-knop is daar verborgen.
@@ -39,7 +39,7 @@ Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
 - Telefoon: 0472 52 22 82 (`tel:+32472522282`)
 - E-mail: Kodraljiu@gmail.com
 - WhatsApp: https://wa.me/32472522282
-- Regio: West-Vlaanderen
+- Regio: West-Vlaanderen, vooral de kust (bevestigd door eigenaar, dec 2026)
 - Contactgegevens staan op meerdere plaatsen: hero, contactsectie, WhatsApp-knop, footer én de schema-markup (JSON-LD) in `<head>`. Pas ze altijd overal aan.
 
 ## Harde regels
@@ -77,5 +77,5 @@ Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
 
 ### Afwerking
 - [ ] Particles.js en parallax lichter maken of uitschakelen bij `prefers-reduced-motion`.
-- [ ] Werkgebied concreter maken (gemeenten) voor lokale SEO.
-- [ ] `meta keywords` verwijderen (wordt niet meer gebruikt door Google).
+- [ ] Werkgebied concreter maken (gemeenten) voor lokale SEO. Nu: "West-Vlaanderen, vooral de kust". Verzonnen plaatsnamen bij realisaties en reviews zijn verwijderd (Google toonde Kortrijk/Roeselare/Veurne als werkgebied).
+- [x] `meta keywords` verwijderd.
