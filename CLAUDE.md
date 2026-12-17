@@ -1,6 +1,7 @@
-# Kodraljiu Elektriciteit — website
+# LK Electrics — website
 
-One-page website voor **Kodraljiu Elektriciteit**, elektriciens in West-Vlaanderen (België).
+One-page website voor **LK Electrics** (vroeger "Kodraljiu Elektriciteit"; naam gewijzigd door eigenaar, dec 2026), elektriciens in West-Vlaanderen (België).
+Domein en e-mailadres bevatten nog de oude naam; teamnamen (Kodralija/Kodraljiu) zijn persoonsnamen en blijven.
 Live op: https://kodraljiuelektriciteitswerken.site/
 Repo: https://github.com/lodin123/elektriciteitswerken-Kodraljiu
 
